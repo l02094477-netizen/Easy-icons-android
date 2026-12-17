@@ -1,0 +1,11 @@
+{
+  "geode": "6.1.0",
+  "gd": { "android": "2.2091", "win": "2.2091" },
+  "version": "v1.1.0",
+  "id": "cml.easyicon",
+  "name": "EasyIcon",
+  "developer": "Camellia",
+  "description": "Turn any picture into a custom cube with one button",
+  "dependencies": { "hiimjustin000.more_icons": ">=v3.0.2" },
+  "tags": ["customization", "offline"]
+}
