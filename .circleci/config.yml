@@ -15,6 +15,7 @@ jobs:
       - run:
           name: Geode CLI and SDK
           command: |
+            rm -f ~/.gitconfig
             curl -fLo /tmp/cli.zip https://github.com/geode-sdk/cli/releases/download/v4.0.2/geode-cli-v4.0.2-linux.zip
             sudo unzip -o /tmp/cli.zip -d /usr/local/bin
             sudo chmod +x /usr/local/bin/geode
