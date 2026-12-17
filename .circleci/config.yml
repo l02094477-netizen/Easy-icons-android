@@ -10,7 +10,7 @@ jobs:
           command: |
             sudo apt-get update
             sudo apt-get install -y build-essential cmake ninja-build unzip
-            curl -fLo /tmp/ndk.zip https://dl.google.com/android/repository/android-ndk-r28c-linux.zip
+            curl -fLo /tmp/ndk.zip https://dl.google.com/android/repository/android-ndk-r29-linux.zip
             unzip -q /tmp/ndk.zip -d ~
       - run:
           name: Geode CLI and SDK
@@ -27,7 +27,7 @@ jobs:
           name: Build Android64
           command: |
             geode sdk install-binaries -p android64
-            geode build -p android64 --ndk ~/android-ndk-r28c
+            geode build -p android64 --ndk ~/android-ndk-r29
             mkdir -p out && cp build*/*.geode out/
       - store_artifacts:
           path: out
