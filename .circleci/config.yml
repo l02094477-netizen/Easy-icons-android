@@ -1,0 +1,35 @@
+version: 2.1
+jobs:
+  build:
+    docker:
+      - image: cimg/base:current-24.04
+    steps:
+      - checkout
+      - run:
+          name: Tools and NDK
+          command: |
+            sudo apt-get update
+            sudo apt-get install -y build-essential cmake ninja-build unzip jq
+            curl -fLo /tmp/ndk.zip https://dl.google.com/android/repository/android-ndk-r28c-linux.zip
+            unzip -q /tmp/ndk.zip -d ~
+      - run:
+          name: Geode CLI and SDK
+          command: |
+            URL=$(curl -fs https://api.github.com/repos/geode-sdk/cli/releases/latest | jq -r '.assets[].browser_download_url | select(test("linux"))' | head -1)
+            curl -fLo /tmp/cli.zip "$URL"
+            sudo unzip -o /tmp/cli.zip -d /usr/local/bin
+            sudo chmod +x /usr/local/bin/geode
+            geode sdk install ~/geode-sdk
+            echo 'export GEODE_SDK=$HOME/geode-sdk' >> "$BASH_ENV"
+      - run:
+          name: Build Android64
+          command: |
+            geode sdk install-binaries -p android64
+            geode build -p android64 --ndk ~/android-ndk-r28c
+            mkdir -p out && cp build*/*.geode out/
+      - store_artifacts:
+          path: out
+workflows:
+  main:
+    jobs:
+      - build
