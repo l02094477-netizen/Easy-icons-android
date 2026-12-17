@@ -18,6 +18,8 @@ jobs:
             curl -fLo /tmp/cli.zip https://github.com/geode-sdk/cli/releases/download/v4.0.2/geode-cli-v4.0.2-linux.zip
             sudo unzip -o /tmp/cli.zip -d /usr/local/bin
             sudo chmod +x /usr/local/bin/geode
+            mkdir -p ~/cli-profile && touch ~/cli-profile/GeometryDash.exe
+            geode profile add --name CI ~/cli-profile/GeometryDash.exe win
             geode sdk install ~/geode-sdk
             echo 'export GEODE_SDK=$HOME/geode-sdk' >> "$BASH_ENV"
       - run:
