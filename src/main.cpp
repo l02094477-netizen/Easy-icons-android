@@ -34,7 +34,7 @@ static bool saveScaled(CCImage& src, int size, Path const& out) {
 
     CCImage img;
     if (!img.initWithImageData(px.data(), px.size(), CCImage::kFmtRawData, size, size, 8)) return false;
-    return img.saveToFile(utils::string::pathToString(out).c_str(), false);
+    return img.saveToFile(out.string().c_str(), false);
 }
 
 // Solid white outline (glow) or a fully transparent layer
@@ -46,7 +46,7 @@ static bool saveLayer(int size, int border, Path const& out) {
             std::fill_n(&px[(y * size + x) * 4], 4, 255);
     CCImage img;
     if (!img.initWithImageData(px.data(), px.size(), CCImage::kFmtRawData, size, size, 8)) return false;
-    return img.saveToFile(utils::string::pathToString(out).c_str(), false);
+    return img.saveToFile(out.string().c_str(), false);
 }
 
 template <class Path>
